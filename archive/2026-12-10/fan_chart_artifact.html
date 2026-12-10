@@ -1,4 +1,4 @@
-<title>How High, How Likely</title>
+<title>Lake Jesup Forecast</title>
 <style>
 :root{
   --surface:#f6f8fb; --surface-raised:#ffffff; --ink-primary:#131d2e; --ink-secondary:#4c5a70;
@@ -118,8 +118,7 @@ footer{margin-top:2.5rem; font-size:0.78rem; color:var(--ink-muted); line-height
 </style>
 
 <div class="page">
-  <p class="eyebrow">Lake Jesup &middot; St. Johns River Basin</p>
-  <h1>How High, How Likely</h1>
+  <h1>Lake Jesup &middot; St. Johns River Basin</h1>
   <p class="byline" id="byline">Loading current conditions&hellip;</p>
 
   <div class="stat-row" id="statRow"></div>
@@ -127,10 +126,10 @@ footer{margin-top:2.5rem; font-size:0.78rem; color:var(--ink-muted); line-height
   <div class="chart-card">
     <h2>Compare the two forecasts</h2>
     <p class="chart-sub">A single snapshot of both forecasts together &mdash; to the left is
-      NWS's own guidance, to the right <b style="color:var(--accent-line-alt)">the Wooley model</b>,
+      NWS's own guidance, to the right <b style="color:var(--accent-line-alt)"><a href="https://github.com/antgiant/lake-jesup-forecast" style="color:inherit;text-decoration:underline;">the Wooley model</a></b>,
       this project's own independent model, completing the forecast past where NWS's own guidance ends.
       Regenerated alongside this page from the same live snapshot, same convention as the email.</p>
-    <img src="chart_compare.png" alt="Compare the two forecasts" style="width:100%;display:block;border:1px solid var(--border);border-radius:10px;">
+    <img src="chart_compare.png" data-dark-src="chart_compare_dark.png" alt="Compare the two forecasts" style="width:100%;display:block;border:1px solid var(--border);border-radius:10px;">
   </div>
 
   <div class="chart-grid">
@@ -160,38 +159,44 @@ footer{margin-top:2.5rem; font-size:0.78rem; color:var(--ink-muted); line-height
       <p class="chart-sub">Every NWS-based forecast issued since this event began, overlaid on the
         real Jesup trajectory so far &mdash; lighter shades are earlier issuances, darker are more
         recent. Only present while a flood event is active.</p>
-      <img src="storm_overlay_nws.png" alt="NWS forecast history vs. reality" loading="lazy"
-           style="width:100%;display:block;border:1px solid var(--border);border-radius:10px;"
-           onerror="this.closest('.chart-card').style.display='none'">
+      <img src="storm_overlay_nws.png" data-dark-src="storm_overlay_nws_dark.png" data-hide-on-missing="true"
+           alt="NWS forecast history vs. reality" loading="lazy"
+           style="width:100%;display:block;border:1px solid var(--border);border-radius:10px;">
     </div>
     <div class="chart-card">
       <h2>Wooley model forecast history vs. reality</h2>
       <p class="chart-sub">Same idea, for the Wooley model's own forecast history over the same
         event.</p>
-      <img src="storm_overlay_wooley.png" alt="Wooley model forecast history vs. reality" loading="lazy"
-           style="width:100%;display:block;border:1px solid var(--border);border-radius:10px;"
-           onerror="this.closest('.chart-card').style.display='none'">
+      <img src="storm_overlay_wooley.png" data-dark-src="storm_overlay_wooley_dark.png" data-hide-on-missing="true"
+           alt="Wooley model forecast history vs. reality" loading="lazy"
+           style="width:100%;display:block;border:1px solid var(--border);border-radius:10px;">
     </div>
   </div>
 
   <div class="chart-card">
     <h2>Both models vs. reality, this event</h2>
     <p class="chart-sub">Every forecast either model has issued since this event began, in one
-      chart &mdash; <b style="color:var(--accent-line-alt)">Wooley model (solid)</b> vs.
-      <b style="color:var(--accent-line)">NWS (dashed)</b>, both against the real trajectory.</p>
-    <img src="storm_overlay_both.png" alt="Both models vs. reality, this event" loading="lazy"
-         style="width:100%;display:block;border:1px solid var(--border);border-radius:10px;"
-         onerror="this.closest('.chart-card').style.display='none'">
+      chart &mdash; <b style="color:var(--accent-line-alt)"><a href="https://github.com/antgiant/lake-jesup-forecast" style="color:inherit;text-decoration:underline;">Wooley model (solid)</a></b> vs.
+      <b style="color:var(--accent-line)"><a href="https://water.noaa.gov/gauges/GENF1" style="color:inherit;text-decoration:underline;">NWS (dashed)</a></b>, both against the real trajectory.</p>
+    <img src="storm_overlay_both.png" data-dark-src="storm_overlay_both_dark.png" data-hide-on-missing="true"
+         alt="Both models vs. reality, this event" loading="lazy"
+         style="width:100%;display:block;border:1px solid var(--border);border-radius:10px;">
   </div>
 
+  <!-- Per explicit user request, every colored "Wooley model" mention links to its repo
+       (github.com/antgiant/lake-jesup-forecast) and every colored "NWS" mention links to NOAA's
+       Lake Harney gauge page (water.noaa.gov/gauges/GENF1) - there's no single NWS page for Jesup
+       itself (it has no gauge of its own), so Harney, the first-listed/primary station this
+       project translates, was picked as the one "appropriate" page a generic NWS mention should
+       point to. -->
   <div class="notes">
     <div class="note">
       <h3>Why two separate forecasts</h3>
-      <p>Lake Jesup has no NWS forecast point of its own, so the <b style="color:var(--accent-line)">NWS-based
-      chart</b> is NOAA/NWS's own deterministic forecast for Lake Harney and Lake Monroe, translated
+      <p>Lake Jesup has no NWS forecast point of its own, so the <b style="color:var(--accent-line)"><a href="https://water.noaa.gov/gauges/GENF1" style="color:inherit;text-decoration:underline;">NWS-based
+      chart</a></b> is NOAA/NWS's own deterministic forecast for Lake Harney and Lake Monroe, translated
       to Jesup &mdash; the most authoritative near-term guidance available, issued every 6 hours, for
       about 5 days out.</p>
-      <p>The <b style="color:var(--accent-line-alt)">Wooley model chart</b> is this project's own,
+      <p>The <b style="color:var(--accent-line-alt)"><a href="https://github.com/antgiant/lake-jesup-forecast" style="color:inherit;text-decoration:underline;">Wooley model chart</a></b> is this project's own,
       entirely independent 6-hourly model (rainfall + staged Wekiva River + chain-propagated ocean
       surge), extending to 8 days since NWS's own river forecast doesn't reach that far, and
       completing the compare chart above past where NWS's guidance ends. Across 6 named historical
@@ -216,8 +221,8 @@ footer{margin-top:2.5rem; font-size:0.78rem; color:var(--ink-muted); line-height
       NOAA - before any translation or bias correction this project applies. Comparing the previous
       cycle's forecast against what actually happened, and against the brand-new forecast, shows
       where NWS was right or wrong last cycle and how much (or little) it adjusted in response.</p>
-    <img src="harney_correction.png" alt="Harney: previous forecast vs actual vs new forecast" style="width:100%;display:block;margin-bottom:12px;border:1px solid var(--border);border-radius:10px;">
-    <img src="monroe_correction.png" alt="Monroe: previous forecast vs actual vs new forecast" style="width:100%;display:block;margin-bottom:12px;border:1px solid var(--border);border-radius:10px;">
+    <img src="harney_correction.png" data-dark-src="harney_correction_dark.png" alt="Harney: previous forecast vs actual vs new forecast" style="width:100%;display:block;margin-bottom:12px;border:1px solid var(--border);border-radius:10px;">
+    <img src="monroe_correction.png" data-dark-src="monroe_correction_dark.png" alt="Monroe: previous forecast vs actual vs new forecast" style="width:100%;display:block;margin-bottom:12px;border:1px solid var(--border);border-radius:10px;">
   </div>
   <div class="chart-card">
     <h2>How the Wooley model fared against reality this cycle</h2>
@@ -225,23 +230,23 @@ footer{margin-top:2.5rem; font-size:0.78rem; color:var(--ink-muted); line-height
       levels since then, and the brand-new forecast - the same before/after comparison as the
       Harney/Monroe charts above, but for this project's own independent model rather than NWS's
       raw gauge forecasts.</p>
-    <img src="personal2_correction.png" alt="Wooley model: previous forecast vs actual vs new forecast" style="width:100%;display:block;margin-bottom:12px;border:1px solid var(--border);border-radius:10px;">
+    <img src="personal2_correction.png" data-dark-src="personal2_correction_dark.png" alt="Wooley model: previous forecast vs actual vs new forecast" style="width:100%;display:block;margin-bottom:12px;border:1px solid var(--border);border-radius:10px;">
   </div>
   <div class="chart-card">
     <h2>Rate of change (smoothed)</h2>
     <p class="chart-sub">Each line averages at least 3 consecutive raw readings to cut through
       normal sensor noise, without resampling into a coarser time window - every point stays at the
       source's own native resolution.</p>
-    <img src="harney_rate.png" alt="Harney rate of change" style="width:100%;display:block;margin-bottom:12px;border:1px solid var(--border);border-radius:10px;">
-    <img src="jesup_rate.png" alt="Jesup rate of change" style="width:100%;display:block;margin-bottom:12px;border:1px solid var(--border);border-radius:10px;">
-    <img src="monroe_rate.png" alt="Monroe rate of change" style="width:100%;display:block;margin-bottom:12px;border:1px solid var(--border);border-radius:10px;">
-    <img src="rate_combined.png" alt="All three lakes rate of change" style="width:100%;display:block;margin-bottom:12px;border:1px solid var(--border);border-radius:10px;">
+    <img src="harney_rate.png" data-dark-src="harney_rate_dark.png" alt="Harney rate of change" style="width:100%;display:block;margin-bottom:12px;border:1px solid var(--border);border-radius:10px;">
+    <img src="jesup_rate.png" data-dark-src="jesup_rate_dark.png" alt="Jesup rate of change" style="width:100%;display:block;margin-bottom:12px;border:1px solid var(--border);border-radius:10px;">
+    <img src="monroe_rate.png" data-dark-src="monroe_rate_dark.png" alt="Monroe rate of change" style="width:100%;display:block;margin-bottom:12px;border:1px solid var(--border);border-radius:10px;">
+    <img src="rate_combined.png" data-dark-src="rate_combined_dark.png" alt="All three lakes rate of change" style="width:100%;display:block;margin-bottom:12px;border:1px solid var(--border);border-radius:10px;">
   </div>
   <div class="chart-card">
     <h2>Lake levels, past 7 days</h2>
-    <img src="harney_height_7d.png" alt="Harney level, past 7 days" style="width:100%;display:block;margin-bottom:12px;border:1px solid var(--border);border-radius:10px;">
-    <img src="jesup_height_7d.png" alt="Jesup level, past 7 days" style="width:100%;display:block;margin-bottom:12px;border:1px solid var(--border);border-radius:10px;">
-    <img src="monroe_height_7d.png" alt="Monroe level, past 7 days" style="width:100%;display:block;margin-bottom:12px;border:1px solid var(--border);border-radius:10px;">
+    <img src="harney_height_7d.png" data-dark-src="harney_height_7d_dark.png" alt="Harney level, past 7 days" style="width:100%;display:block;margin-bottom:12px;border:1px solid var(--border);border-radius:10px;">
+    <img src="jesup_height_7d.png" data-dark-src="jesup_height_7d_dark.png" alt="Jesup level, past 7 days" style="width:100%;display:block;margin-bottom:12px;border:1px solid var(--border);border-radius:10px;">
+    <img src="monroe_height_7d.png" data-dark-src="monroe_height_7d_dark.png" alt="Monroe level, past 7 days" style="width:100%;display:block;margin-bottom:12px;border:1px solid var(--border);border-radius:10px;">
   </div>
   <div class="chart-card">
     <h2>Jeffrey Blair Abbott Predictor</h2>
@@ -251,9 +256,9 @@ footer{margin-top:2.5rem; font-size:0.78rem; color:var(--ink-muted); line-height
       projects the next 7 days as that analog adjusted for the difference between the rain it
       actually saw and the rain forecast now. A rough analog tool, not a model - a genuine
       cross-check worth a skeptical read, not a replacement for the forecasts above.</p>
-    <img src="jeffrey_predictor.png" alt="Jeffrey Blair Abbott Predictor" loading="lazy"
-         style="width:100%;display:block;border:1px solid var(--border);border-radius:10px;"
-         onerror="this.closest('.chart-card').style.display='none'">
+    <img src="jeffrey_predictor.png" data-dark-src="jeffrey_predictor_dark.png" data-hide-on-missing="true"
+         alt="Jeffrey Blair Abbott Predictor" loading="lazy"
+         style="width:100%;display:block;border:1px solid var(--border);border-radius:10px;">
   </div>
 
   <div class="chart-grid">
@@ -1527,4 +1532,47 @@ document.getElementById('footer').innerHTML =
   `run wider for fast-moving systems and for storms with hyper-local rain concentration (e.g. ` +
   `Milton, 2024) that point rain gauges sample poorly &mdash; see the ` +
   `<a href="https://github.com/antgiant/lake-jesup-forecast#caveats">project notes</a> for the full caveats.`;
+
+// Themed (light/dark) PNG charts - per explicit user request ("some of the charts are dark mode
+// aware and some are not"). The SVG charts above (chartNws/chartP2) already adapt live - they're
+// drawn with CSS custom properties, which the browser re-resolves on its own whenever the page's
+// theme changes - but these are plain baked PNGs (build_email_charts.py's draw_chart(dark=True)),
+// one static file per theme, so swapping src here is this page's own job.
+(function themedCharts(){
+  function wantsDark(){
+    const explicit = document.documentElement.getAttribute('data-theme');
+    if (explicit === 'dark') return true;
+    if (explicit === 'light') return false;
+    return window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+  }
+  const imgs = document.querySelectorAll('img[data-dark-src]');
+  imgs.forEach(img => {
+    img.dataset.lightSrc = img.getAttribute('src');
+    img.addEventListener('error', () => {
+      if (img.getAttribute('src') === img.dataset.darkSrc) {
+        // Dark variant missing (not yet regenerated this cycle, or - e.g. a NOAA-sourced overlay
+        // chart - no dark render of this one exists at all) - fall back to the light file rather
+        // than show a broken image.
+        img.setAttribute('src', img.dataset.lightSrc);
+      } else if (img.dataset.hideOnMissing === 'true') {
+        // The LIGHT file is also missing - this chart genuinely doesn't exist this cycle (e.g. no
+        // flood currently active), not a theme-fallback situation - same "hide the whole card"
+        // behavior this image used to get from its own inline onerror.
+        const card = img.closest('.chart-card');
+        if (card) card.style.display = 'none';
+      }
+    });
+  });
+  function apply(){
+    const dark = wantsDark();
+    imgs.forEach(img => {
+      const want = dark ? img.dataset.darkSrc : img.dataset.lightSrc;
+      if (img.getAttribute('src') !== want) img.setAttribute('src', want);
+    });
+  }
+  apply();
+  if (window.matchMedia) {
+    window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', apply);
+  }
+})();
 </script>
