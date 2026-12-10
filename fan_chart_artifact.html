@@ -5,6 +5,7 @@
   --ink-muted:#8793a6; --border:#d8e0ea; --accent-line:#2a78d6;
   --accent-line-alt:#eb6834;
   --band-05:#e4edfa; --band-25:#c3d8f2; --band-50:#9dbfe8; --observed:#131d2e;
+  --band-05-p2:#fbe7dc; --band-25-p2:#f5c7a8;
   --good:#1f7a52; --warn:#9a6b12; --crit:#b3261e;
   /* System fonts only (no Google Fonts fetch) so this file renders identically with zero
      network access - needed since it's meant to be sent as a standalone attachment. Georgia,
@@ -19,6 +20,7 @@
     --ink-muted:#6c7890; --border:#223150; --accent-line:#7fb0ec;
     --accent-line-alt:#f0975f;
     --band-05:#15223d; --band-25:#1c3a63; --band-50:#234e84; --observed:#eaf0fb;
+    --band-05-p2:#2e2015; --band-25-p2:#4a3018;
   }
 }
 :root[data-theme="dark"]{
@@ -26,6 +28,7 @@
   --ink-muted:#6c7890; --border:#223150; --accent-line:#7fb0ec;
   --accent-line-alt:#f0975f;
   --band-05:#15223d; --band-25:#1c3a63; --band-50:#234e84; --observed:#eaf0fb;
+  --band-05-p2:#2e2015; --band-25-p2:#4a3018;
 }
 *{box-sizing:border-box;}
 body{
@@ -122,25 +125,12 @@ footer{margin-top:2.5rem; font-size:0.78rem; color:var(--ink-muted); line-height
   <div class="stat-row" id="statRow"></div>
 
   <div class="chart-card">
-    <h2>Share this forecast</h2>
-    <p class="chart-sub">The Wooley model's own forecast, in share-card form. Regenerated alongside
-      this page from the same live snapshot &mdash; see
-      <a href="https://github.com/antgiant/lake-jesup-forecast">the model's own repo</a>.</p>
-    <img src="social_graphic.png" alt="Lake Jesup Wooley model forecast share card"
-         style="width:100%; max-width:480px; display:block; margin:0 auto; border:1px solid var(--border);">
-  </div>
-
-  <div class="chart-card">
     <h2>Compare the two forecasts</h2>
-    <p class="chart-sub">Drag the line (mouse or touch) to see what each method alone says at any
-      point in time. It starts where NOAA/NWS's own forecast currently ends &mdash; to its left is
-      always NWS's guidance, to its right <b style="color:var(--accent-line-alt)">the Wooley model</b>,
-      this project's own independent model, completing the forecast past where NWS's own guidance ends.</p>
-    <p class="readout" id="compareReadout"></p>
-    <div class="chart-wrap">
-      <svg id="chartCompare" width="920" height="420" viewBox="0 0 920 420" preserveAspectRatio="xMidYMid meet" style="aspect-ratio:920/420"></svg>
-    </div>
-    <div class="legend" id="legendCompare"></div>
+    <p class="chart-sub">A single snapshot of both forecasts together &mdash; to the left is
+      NWS's own guidance, to the right <b style="color:var(--accent-line-alt)">the Wooley model</b>,
+      this project's own independent model, completing the forecast past where NWS's own guidance ends.
+      Regenerated alongside this page from the same live snapshot, same convention as the email.</p>
+    <img src="chart_compare.png" alt="Compare the two forecasts" style="width:100%;display:block;border:1px solid var(--border);border-radius:10px;">
   </div>
 
   <div class="chart-grid">
@@ -162,6 +152,36 @@ footer{margin-top:2.5rem; font-size:0.78rem; color:var(--ink-muted); line-height
       </div>
       <div class="legend" id="legendP2"></div>
     </div>
+  </div>
+
+  <div class="chart-grid">
+    <div class="chart-card">
+      <h2>NWS forecast history vs. reality</h2>
+      <p class="chart-sub">Every NWS-based forecast issued since this event began, overlaid on the
+        real Jesup trajectory so far &mdash; lighter shades are earlier issuances, darker are more
+        recent. Only present while a flood event is active.</p>
+      <img src="storm_overlay_nws.png" alt="NWS forecast history vs. reality" loading="lazy"
+           style="width:100%;display:block;border:1px solid var(--border);border-radius:10px;"
+           onerror="this.closest('.chart-card').style.display='none'">
+    </div>
+    <div class="chart-card">
+      <h2>Wooley model forecast history vs. reality</h2>
+      <p class="chart-sub">Same idea, for the Wooley model's own forecast history over the same
+        event.</p>
+      <img src="storm_overlay_wooley.png" alt="Wooley model forecast history vs. reality" loading="lazy"
+           style="width:100%;display:block;border:1px solid var(--border);border-radius:10px;"
+           onerror="this.closest('.chart-card').style.display='none'">
+    </div>
+  </div>
+
+  <div class="chart-card">
+    <h2>Both models vs. reality, this event</h2>
+    <p class="chart-sub">Every forecast either model has issued since this event began, in one
+      chart &mdash; <b style="color:var(--accent-line-alt)">Wooley model (solid)</b> vs.
+      <b style="color:var(--accent-line)">NWS (dashed)</b>, both against the real trajectory.</p>
+    <img src="storm_overlay_both.png" alt="Both models vs. reality, this event" loading="lazy"
+         style="width:100%;display:block;border:1px solid var(--border);border-radius:10px;"
+         onerror="this.closest('.chart-card').style.display='none'">
   </div>
 
   <div class="notes">
@@ -231,15 +251,27 @@ footer{margin-top:2.5rem; font-size:0.78rem; color:var(--ink-muted); line-height
       projects the next 7 days as that analog adjusted for the difference between the rain it
       actually saw and the rain forecast now. A rough analog tool, not a model - a genuine
       cross-check worth a skeptical read, not a replacement for the forecasts above.</p>
-    <img src="jeffrey_predictor.png" alt="Jeffrey Blair Abbott Predictor" style="width:100%;display:block;border:1px solid var(--border);border-radius:10px;">
+    <img src="jeffrey_predictor.png" alt="Jeffrey Blair Abbott Predictor" loading="lazy"
+         style="width:100%;display:block;border:1px solid var(--border);border-radius:10px;"
+         onerror="this.closest('.chart-card').style.display='none'">
   </div>
 
-  <div class="chart-card">
-    <h2>NWS version, for comparison</h2>
-    <p class="chart-sub">The same share card, forced to NWS's own forecast instead of the Wooley
-      model shown by default above.</p>
-    <img src="social_graphic_nws.png" alt="Lake Jesup NWS forecast share card"
-         style="width:100%; max-width:480px; display:block; margin:0 auto; border:1px solid var(--border);">
+  <div class="chart-grid">
+    <div class="chart-card">
+      <h2>Share this forecast</h2>
+      <p class="chart-sub">The Wooley model's own forecast, in share-card form. Regenerated
+        alongside this page from the same live snapshot &mdash; see
+        <a href="https://github.com/antgiant/lake-jesup-forecast">the model's own repo</a>.</p>
+      <img src="social_graphic.png" alt="Lake Jesup Wooley model forecast share card"
+           style="width:100%; max-width:480px; display:block; margin:0 auto; border:1px solid var(--border);">
+    </div>
+    <div class="chart-card">
+      <h2>NWS version, for comparison</h2>
+      <p class="chart-sub">The same share card, forced to NWS's own forecast instead of the Wooley
+        model shown by default at left.</p>
+      <img src="social_graphic_nws.png" alt="Lake Jesup NWS forecast share card"
+           style="width:100%; max-width:480px; display:block; margin:0 auto; border:1px solid var(--border);">
+    </div>
   </div>
 
   <details>
@@ -1437,14 +1469,18 @@ function attachHover(svg, hitArea, points, tooltipEl, s, methodLabel){
 // ---------------------------------------------------------------------------
 // Single-series chart (used for both the NWS-only and Wooley model-only cards)
 // ---------------------------------------------------------------------------
-function renderSingleChart(svgId, tooltipId, legendId, points, colorVar, label){
+function renderSingleChart(svgId, tooltipId, legendId, points, colorVar, label, bandVars){
+  // bandVars: ['--band-05', '--band-25'] for NWS, or the Wooley-tinted pair - per explicit user
+  // request that the band ("error bar") colors match the email/PNG charts, which tint each
+  // model's own band to its own line color rather than sharing one neutral tint across both.
+  const [band05Var, band25Var] = bandVars;
   const svg = document.getElementById(svgId);
   const vb = svg.viewBox.baseVal.width ? {W:svg.viewBox.baseVal.width, H:svg.viewBox.baseVal.height} : {W:560,H:380};
   const M = {top:20,right:24,bottom:48,left:46};
   const s = buildScales([points], vb.W, vb.H, M);
   drawAxes(svg, s);
-  svg.appendChild(el('path',{d:areaForList(points,'p05','p95',s), fill:'var(--band-05)'}));
-  svg.appendChild(el('path',{d:areaForList(points,'p25','p75',s), fill:'var(--band-25)'}));
+  svg.appendChild(el('path',{d:areaForList(points,'p05','p95',s), fill:`var(${band05Var})`}));
+  svg.appendChild(el('path',{d:areaForList(points,'p25','p75',s), fill:`var(${band25Var})`}));
   svg.appendChild(el('path',{d:pathForList(points,'median',s), stroke:`var(${colorVar})`, 'stroke-width':2.25, fill:'none'}));
   const first = points[0];
   svg.appendChild(el('circle',{class:'observed-dot', cx:s.x(first.days_ahead), cy:s.y(first.median), r:5}));
@@ -1459,135 +1495,17 @@ function renderSingleChart(svgId, tooltipId, legendId, points, colorVar, label){
   attachHover(svg, hitArea, points, document.getElementById(tooltipId), s, ()=>label);
 
   document.getElementById(legendId).innerHTML = `
-    <div class="item"><span class="swatch" style="background:var(--band-05)"></span>5&ndash;95% likely</div>
-    <div class="item"><span class="swatch" style="background:var(--band-25)"></span>25&ndash;75% likely</div>
+    <div class="item"><span class="swatch" style="background:var(${band05Var})"></span>5&ndash;95% likely</div>
+    <div class="item"><span class="swatch" style="background:var(${band25Var})"></span>25&ndash;75% likely</div>
     <div class="item"><span class="line" style="background:var(${colorVar})"></span>${label} median</div>
   `;
 }
-renderSingleChart('chartNws', 'tooltipNws', 'legendNws', nwsSeries, '--accent-line', 'NWS-based');
-renderSingleChart('chartP2', 'tooltipP2', 'legendP2', p2Series, '--accent-line-alt', 'Wooley model');
+renderSingleChart('chartNws', 'tooltipNws', 'legendNws', nwsSeries, '--accent-line', 'NWS-based', ['--band-05', '--band-25']);
+renderSingleChart('chartP2', 'tooltipP2', 'legendP2', p2Series, '--accent-line-alt', 'Wooley model', ['--band-05-p2', '--band-25-p2']);
 
-// ---------------------------------------------------------------------------
-// Compare chart: both series drawn full-length, each clipped to one side of a
-// draggable vertical line - literally swapping which forecast "image" is
-// visible at any given day. Defaults to where NWS's own forecast ends.
-// ---------------------------------------------------------------------------
-(function(){
-  const svg = document.getElementById('chartCompare');
-  const W=920, H=420, M={top:24,right:28,bottom:52,left:46};
-  const s = buildScales([nwsSeries, p2Series], W, H, M);
-  drawAxes(svg, s);
-
-  const clipLeftRect = el('rect',{x:s.M.left,y:0,width:0,height:H});
-  const clipRightRect = el('rect',{x:0,y:0,width:0,height:H});
-  const defs = el('defs',{});
-  const clipLeft = el('clipPath',{id:'clipLeftCmp'}); clipLeft.appendChild(clipLeftRect);
-  const clipRight = el('clipPath',{id:'clipRightCmp'}); clipRight.appendChild(clipRightRect);
-  defs.appendChild(clipLeft); defs.appendChild(clipRight);
-  svg.appendChild(defs);
-
-  const gLeft = el('g',{'clip-path':'url(#clipLeftCmp)'});
-  gLeft.appendChild(el('path',{d:areaForList(nwsSeries,'p05','p95',s), fill:'var(--band-05)'}));
-  gLeft.appendChild(el('path',{d:areaForList(nwsSeries,'p25','p75',s), fill:'var(--band-25)'}));
-  gLeft.appendChild(el('path',{class:'median-nws', d:pathForList(nwsSeries,'median',s)}));
-  svg.appendChild(gLeft);
-
-  const gRight = el('g',{'clip-path':'url(#clipRightCmp)'});
-  gRight.appendChild(el('path',{d:areaForList(p2Series,'p05','p95',s), fill:'var(--band-05)'}));
-  gRight.appendChild(el('path',{d:areaForList(p2Series,'p25','p75',s), fill:'var(--band-25)'}));
-  gRight.appendChild(el('path',{class:'median-p2', d:pathForList(p2Series,'median',s)}));
-  svg.appendChild(gRight);
-
-  svg.appendChild(el('circle',{class:'observed-dot', cx:s.x(observed.days_ahead), cy:s.y(observed.median), r:5}));
-  drawStormPeaks(svg, s);
-
-  // the draggable slider itself
-  const sliderLine = el('line',{class:'slider-line', x1:0,x2:0,y1:s.M.top,y2:s.M.top+s.plotH});
-  svg.appendChild(sliderLine);
-  const gripY = s.M.top + s.plotH/2;
-  const grip = el('circle',{class:'slider-grip', cx:0, cy:gripY, r:13});
-  const gripDot1 = el('circle',{class:'slider-grip-dot', cx:0, cy:gripY, r:1.8});
-  svg.appendChild(grip); svg.appendChild(gripDot1);
-  const sliderHit = el('rect',{class:'slider-hit', x:0, y:s.M.top, width:40, height:s.plotH});
-  svg.appendChild(sliderHit);
-
-  const readoutEl = document.getElementById('compareReadout');
-  let sliderDays = nwsMax;
-  function updateReadout(days){
-    days = Math.max(s.minDays, Math.min(s.maxDays, days));
-    const nwsV = interpAt(nwsSeries, days, 'median');
-    const p2V = interpAt(p2Series, days, 'median');
-    const dayLabel = Math.abs(days)<0.05 ? 'now' : fmtDateWeekday(dateForDaysAhead(days));
-    let txt = `At ${dayLabel}: `;
-    txt += nwsV!==null ? `NWS ${nwsV.toFixed(2)} ft` : `NWS has no forecast here`;
-    txt += '  ·  ';
-    txt += p2V!==null ? `Wooley model ${p2V.toFixed(2)} ft` : `Wooley model has no forecast here`;
-    if(nwsV!==null && p2V!==null) txt += `  ·  Δ ${(p2V-nwsV)>=0?'+':''}${(p2V-nwsV).toFixed(2)} ft`;
-    readoutEl.textContent = txt;
-  }
-  function setSlider(days){
-    days = Math.max(s.minDays, Math.min(s.maxDays, days));
-    sliderDays = days;
-    const px = s.x(days);
-    clipLeftRect.setAttribute('width', Math.max(0, px - s.M.left));
-    clipRightRect.setAttribute('x', px);
-    clipRightRect.setAttribute('width', Math.max(0, (s.M.left+s.plotW) - px));
-    sliderLine.setAttribute('x1', px); sliderLine.setAttribute('x2', px);
-    grip.setAttribute('cx', px); gripDot1.setAttribute('cx', px);
-    sliderHit.setAttribute('x', px-20);
-    updateReadout(days);
-  }
-  setSlider(nwsMax);
-
-  function daysFromClientX(clientX){
-    const rect = svg.getBoundingClientRect();
-    const mx = (clientX-rect.left)*(s.W/rect.width);
-    return s.minDays + ((mx-s.M.left)/s.plotW)*(s.maxDays-s.minDays);
-  }
-  let dragging = false;
-  function onPointerDown(e){
-    dragging = true;
-    sliderHit.setPointerCapture(e.pointerId);
-    setSlider(daysFromClientX(e.clientX));
-    e.preventDefault();
-  }
-  function onPointerMove(e){
-    if(!dragging) return;
-    setSlider(daysFromClientX(e.clientX));
-    e.preventDefault();
-  }
-  function onPointerUp(e){
-    dragging = false;
-    try{ sliderHit.releasePointerCapture(e.pointerId); }catch(err){}
-  }
-  sliderHit.addEventListener('pointerdown', onPointerDown);
-  sliderHit.addEventListener('pointermove', onPointerMove);
-  sliderHit.addEventListener('pointerup', onPointerUp);
-  sliderHit.addEventListener('pointercancel', onPointerUp);
-  grip.addEventListener('pointerdown', e=>{ grip.setPointerCapture(e.pointerId); onPointerDown(e); });
-  grip.addEventListener('pointermove', onPointerMove);
-  grip.addEventListener('pointerup', onPointerUp);
-  grip.addEventListener('pointercancel', onPointerUp);
-
-  // hover preview (mouse only - no separate tooltip needed, the readout line already shows
-  // values; hovering elsewhere just previews what dragging the slider there would show,
-  // reverting to the slider's actual position on mouseleave)
-  const hitArea = el('rect',{x:M.left,y:M.top,width:s.plotW,height:s.plotH,fill:'transparent'});
-  svg.insertBefore(hitArea, sliderLine);
-  hitArea.addEventListener('mousemove', e=>{
-    if(dragging) return;
-    updateReadout(daysFromClientX(e.clientX));
-  });
-  hitArea.addEventListener('mouseleave', ()=>{ if(!dragging) updateReadout(sliderDays); });
-
-  document.getElementById('legendCompare').innerHTML = `
-    <div class="item"><span class="swatch" style="background:var(--band-05)"></span>5&ndash;95% likely</div>
-    <div class="item"><span class="swatch" style="background:var(--band-25)"></span>25&ndash;75% likely</div>
-    <div class="item"><span class="line" style="background:var(--accent-line)"></span>NWS-based median</div>
-    <div class="item"><span class="line" style="background:var(--accent-line-alt)"></span>Wooley model median</div>
-    <div class="item">&#8596; drag the line to compare</div>
-  `;
-})();
+// (The interactive "Compare" chart - draggable slider swapping between the two series - was
+// replaced with a static chart_compare.png per explicit user request, same as the email; this
+// whole IIFE used to build it.)
 
 // data table (both methods, full ranges)
 const tableRows = [...allPoints.filter(p=>p.source!=='personal2'),
