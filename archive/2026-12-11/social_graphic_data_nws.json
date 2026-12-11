@@ -290,6 +290,41 @@
    "estimated": true
   },
   {
+   "date": "2026-12-11T14:45:00+00:00",
+   "days_ahead": -0.0492,
+   "median": 8.515,
+   "source": "observed",
+   "estimated": true
+  },
+  {
+   "date": "2026-12-11T15:00:00+00:00",
+   "days_ahead": -0.0388,
+   "median": 8.507,
+   "source": "observed",
+   "estimated": true
+  },
+  {
+   "date": "2026-12-11T15:15:00+00:00",
+   "days_ahead": -0.0284,
+   "median": 8.507,
+   "source": "observed",
+   "estimated": true
+  },
+  {
+   "date": "2026-12-11T15:30:00+00:00",
+   "days_ahead": -0.018,
+   "median": 8.515,
+   "source": "observed",
+   "estimated": true
+  },
+  {
+   "date": "2026-12-11T15:45:00+00:00",
+   "days_ahead": -0.0076,
+   "median": 8.511,
+   "source": "observed",
+   "estimated": true
+  },
+  {
    "date": "2026-12-11T15:55:54.045497+00:00",
    "days_ahead": 0.0,
    "median": 8.522,
@@ -727,6 +762,6 @@
    "value": 9.21
   }
  ],
- "y_min": 7.52,
+ "y_min": 6.63,
  "y_max": 9.21
 }

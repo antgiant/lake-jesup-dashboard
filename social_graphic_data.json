@@ -290,6 +290,41 @@
    "estimated": true
   },
   {
+   "date": "2026-12-11T14:45:00+00:00",
+   "days_ahead": -0.0492,
+   "median": 8.515,
+   "source": "observed",
+   "estimated": true
+  },
+  {
+   "date": "2026-12-11T15:00:00+00:00",
+   "days_ahead": -0.0388,
+   "median": 8.507,
+   "source": "observed",
+   "estimated": true
+  },
+  {
+   "date": "2026-12-11T15:15:00+00:00",
+   "days_ahead": -0.0284,
+   "median": 8.507,
+   "source": "observed",
+   "estimated": true
+  },
+  {
+   "date": "2026-12-11T15:30:00+00:00",
+   "days_ahead": -0.018,
+   "median": 8.515,
+   "source": "observed",
+   "estimated": true
+  },
+  {
+   "date": "2026-12-11T15:45:00+00:00",
+   "days_ahead": -0.0076,
+   "median": 8.511,
+   "source": "observed",
+   "estimated": true
+  },
+  {
    "date": "2026-12-11T15:55:54.045497+00:00",
    "days_ahead": 0.0,
    "median": 8.522,
@@ -747,19 +782,8 @@
    "p95": 8.331
   }
  ],
- "previous_forecast": [
-  {
-   "date": "2026-12-11T06:00:00+00:00",
-   "days_ahead": -0.4138,
-   "median": 8.548
-  },
-  {
-   "date": "2026-12-11T12:00:00+00:00",
-   "days_ahead": -0.1638,
-   "median": 8.518
-  }
- ],
- "previous_forecast_issued": "2026-12-11T00:00:00+00:00",
+ "previous_forecast": [],
+ "previous_forecast_issued": null,
  "storm_peaks": [
   {
    "label": "Frances 2004",
@@ -794,6 +818,6 @@
    "value": 9.21
   }
  ],
- "y_min": 6.75,
+ "y_min": 6.63,
  "y_max": 9.21
 }
