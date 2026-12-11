@@ -60,6 +60,8 @@ h1{
 }
 .chart-card h2{font-size:1.05rem; margin:0 0 0.2rem; font-weight:600;}
 .chart-card .chart-sub{font-size:0.85rem; color:var(--ink-secondary); margin:0 0 1rem; line-height:1.5;}
+.source-link{font-size:0.72rem; color:var(--ink-muted); margin:-0.5rem 0 0.75rem;}
+.source-link a{color:var(--accent-line);}
 .readout{
   font-family:var(--font-mono); font-size:0.82rem; color:var(--ink-primary); margin:0 0 0.9rem;
   background:var(--band-05); border-radius:8px; padding:0.5rem 0.75rem; display:inline-block;
@@ -135,6 +137,7 @@ footer{margin-top:2.5rem; font-size:0.78rem; color:var(--ink-muted); line-height
   <div class="chart-grid">
     <div class="chart-card">
       <h2>NWS-based forecast</h2>
+      <p class="source-link" style="margin-top:0;">See NWS's own forecast: <a href="https://water.noaa.gov/gauges/GENF1">Harney</a> &middot; <a href="https://water.noaa.gov/gauges/SNFF1">Monroe</a></p>
       <p class="chart-sub" id="nwsSummary"></p>
       <div class="chart-wrap">
         <svg id="chartNws" width="560" height="380" viewBox="0 0 560 380" preserveAspectRatio="xMidYMid meet" style="aspect-ratio:560/380"></svg>
@@ -221,8 +224,10 @@ footer{margin-top:2.5rem; font-size:0.78rem; color:var(--ink-muted); line-height
       NOAA - before any translation or bias correction this project applies. Comparing the previous
       cycle's forecast against what actually happened, and against the brand-new forecast, shows
       where NWS was right or wrong last cycle and how much (or little) it adjusted in response.</p>
-    <img src="harney_correction.png" data-dark-src="harney_correction_dark.png" alt="Harney: previous forecast vs actual vs new forecast" style="width:100%;display:block;margin-bottom:12px;border:1px solid var(--border);border-radius:10px;">
-    <img src="monroe_correction.png" data-dark-src="monroe_correction_dark.png" alt="Monroe: previous forecast vs actual vs new forecast" style="width:100%;display:block;margin-bottom:12px;border:1px solid var(--border);border-radius:10px;">
+    <img src="harney_correction.png" data-dark-src="harney_correction_dark.png" alt="Harney: previous forecast vs actual vs new forecast" style="width:100%;display:block;margin-bottom:4px;border:1px solid var(--border);border-radius:10px;">
+    <p class="source-link">Official source: <a href="https://water.noaa.gov/resources/probabilistic/short_term/GENF1.shortrange.hefs.png">NOAA's live short-range HEFS chart for Harney</a></p>
+    <img src="monroe_correction.png" data-dark-src="monroe_correction_dark.png" alt="Monroe: previous forecast vs actual vs new forecast" style="width:100%;display:block;margin-bottom:4px;border:1px solid var(--border);border-radius:10px;">
+    <p class="source-link">Official source: <a href="https://water.noaa.gov/resources/probabilistic/short_term/SNFF1.shortrange.hefs.png">NOAA's live short-range HEFS chart for Monroe</a></p>
   </div>
   <div class="chart-card">
     <h2>How the Wooley model fared against reality this cycle</h2>
@@ -237,16 +242,22 @@ footer{margin-top:2.5rem; font-size:0.78rem; color:var(--ink-muted); line-height
     <p class="chart-sub">Each line averages at least 3 consecutive raw readings to cut through
       normal sensor noise, without resampling into a coarser time window - every point stays at the
       source's own native resolution.</p>
-    <img src="harney_rate.png" data-dark-src="harney_rate_dark.png" alt="Harney rate of change" style="width:100%;display:block;margin-bottom:12px;border:1px solid var(--border);border-radius:10px;">
-    <img src="jesup_rate.png" data-dark-src="jesup_rate_dark.png" alt="Jesup rate of change" style="width:100%;display:block;margin-bottom:12px;border:1px solid var(--border);border-radius:10px;">
-    <img src="monroe_rate.png" data-dark-src="monroe_rate_dark.png" alt="Monroe rate of change" style="width:100%;display:block;margin-bottom:12px;border:1px solid var(--border);border-radius:10px;">
+    <img src="harney_rate.png" data-dark-src="harney_rate_dark.png" alt="Harney rate of change" style="width:100%;display:block;margin-bottom:4px;border:1px solid var(--border);border-radius:10px;">
+    <p class="source-link">Official source: <a href="https://waterdata.usgs.gov/monitoring-location/USGS-02234000/#dataTypeId=continuous-00065-0&amp;period=P7D">USGS gauge 02234000</a></p>
+    <img src="jesup_rate.png" data-dark-src="jesup_rate_dark.png" alt="Jesup rate of change" style="width:100%;display:block;margin-bottom:4px;border:1px solid var(--border);border-radius:10px;">
+    <p class="source-link">Official source: <a href="https://water.noaa.gov/gauges/LKJF1">NOAA's gauge page for Lake Jesup (LKJF1)</a></p>
+    <img src="monroe_rate.png" data-dark-src="monroe_rate_dark.png" alt="Monroe rate of change" style="width:100%;display:block;margin-bottom:4px;border:1px solid var(--border);border-radius:10px;">
+    <p class="source-link">Official source: <a href="https://waterdata.usgs.gov/monitoring-location/USGS-02234500/#dataTypeId=continuous-00065-0&amp;period=P7D">USGS gauge 02234500</a></p>
     <img src="rate_combined.png" data-dark-src="rate_combined_dark.png" alt="All three lakes rate of change" style="width:100%;display:block;margin-bottom:12px;border:1px solid var(--border);border-radius:10px;">
   </div>
   <div class="chart-card">
     <h2>Lake levels, past 7 days</h2>
-    <img src="harney_height_7d.png" data-dark-src="harney_height_7d_dark.png" alt="Harney level, past 7 days" style="width:100%;display:block;margin-bottom:12px;border:1px solid var(--border);border-radius:10px;">
-    <img src="jesup_height_7d.png" data-dark-src="jesup_height_7d_dark.png" alt="Jesup level, past 7 days" style="width:100%;display:block;margin-bottom:12px;border:1px solid var(--border);border-radius:10px;">
-    <img src="monroe_height_7d.png" data-dark-src="monroe_height_7d_dark.png" alt="Monroe level, past 7 days" style="width:100%;display:block;margin-bottom:12px;border:1px solid var(--border);border-radius:10px;">
+    <img src="harney_height_7d.png" data-dark-src="harney_height_7d_dark.png" alt="Harney level, past 7 days" style="width:100%;display:block;margin-bottom:4px;border:1px solid var(--border);border-radius:10px;">
+    <p class="source-link">Official source: <a href="https://waterdata.usgs.gov/monitoring-location/USGS-02234000/#dataTypeId=continuous-00065-0&amp;period=P7D">USGS gauge 02234000</a></p>
+    <img src="jesup_height_7d.png" data-dark-src="jesup_height_7d_dark.png" alt="Jesup level, past 7 days" style="width:100%;display:block;margin-bottom:4px;border:1px solid var(--border);border-radius:10px;">
+    <p class="source-link">Official source: <a href="https://water.noaa.gov/gauges/LKJF1">NOAA's gauge page for Lake Jesup (LKJF1)</a></p>
+    <img src="monroe_height_7d.png" data-dark-src="monroe_height_7d_dark.png" alt="Monroe level, past 7 days" style="width:100%;display:block;margin-bottom:4px;border:1px solid var(--border);border-radius:10px;">
+    <p class="source-link">Official source: <a href="https://waterdata.usgs.gov/monitoring-location/USGS-02234500/#dataTypeId=continuous-00065-0&amp;period=P7D">USGS gauge 02234500</a></p>
   </div>
   <div class="chart-card">
     <h2>Jeffrey Blair Abbott Predictor</h2>
